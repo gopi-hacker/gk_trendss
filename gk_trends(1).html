@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GK Trends clothing store</title>
+<meta name="claude:search" content="A demo home page for a clothing store called GK Trends, with a rail of garments that swing when touched. Visitors can browse pieces by category, add them to a bag, and try sign in and sign up forms. Indigo, pink and marigold boutique look.">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f5fb;--card:#fff;--ink:#1d1b4e;--mute:#5d5b80;--pink:#b8165a;--gold:#f2b134;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121130;--card:#1d1b45;--ink:#f3f1ff;--mute:#b4b1d6;--pink:#ff6aa6;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121130;--card:#1d1b45;--ink:#f3f1ff;--mute:#b4b1d6;--pink:#ff6aa6;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif}
+h1,h2,.logo{font-family:"Bodoni Moda",Georgia,serif;font-weight:500;line-height:1.05}
+header,main,footer{max-width:1100px;margin:auto;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:2rem}
+button,.btn{font:700 .95rem Manrope,system-ui,sans-serif;padding:11px 20px;border:1.5px solid var(--ink);border-radius:40px;background:none;color:var(--ink);cursor:pointer;text-decoration:none}
+.solid{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1{font-size:clamp(2.6rem,8vw,5.5rem);text-align:center;margin:30px 0 14px}
+.sub{text-align:center;color:var(--mute);max-width:46ch;margin:0 auto 22px}
+.center{text-align:center}
+.rail{position:relative;display:flex;justify-content:center;gap:1%;margin:44px 0 60px;border-top:6px solid var(--gold);border-radius:4px}
+.hang{width:19%;max-width:180px;transform-origin:50% 0;cursor:grab}
+.hang svg{width:100%;display:block}
+h2{font-size:2.4rem;margin-bottom:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tabs [aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:var(--bg)}
+.photo{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:90px 90px 10px 10px;margin-bottom:10px}
+.sizes button{padding:5px 11px}
+.sizes [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.item{background:var(--card);border-radius:120px 120px 14px 14px;padding:26px;text-align:center;animation:pop .5s both}
+.item svg{width:65%;transition:transform .4s}
+.item:hover svg{transform:scale(1.1) rotate(-3deg)}
+.item p{margin-bottom:10px}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+dialog{margin:auto;width:min(380px,92vw);border:0;border-radius:22px;padding:28px;background:var(--card);color:var(--ink)}
+dialog[open]{animation:pop .35s}
+dialog::backdrop{background:#0c0b2499;backdrop-filter:blur(6px)}
+dialog h2{font-size:2rem}
+label{display:block;font-weight:600;margin-bottom:12px}
+input{width:100%;padding:11px 14px;border-radius:10px;border:1.5px solid var(--mute);background:var(--bg);color:var(--ink);font:inherit}
+#msg{min-height:1.6em;color:var(--pink);margin-bottom:8px}
+.full{width:100%;margin-bottom:10px}
+footer{color:var(--mute);text-align:center;margin-top:30px}
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;color:#fff;overflow:hidden}
+.curtain{position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#7d0d3d 0,#c2185b 34px,#7d0d3d 68px);border-bottom:10px solid #f2b134;transition:transform 1.1s cubic-bezier(.7,0,.3,1)}
+.curtain.l{left:0}.curtain.r{right:0}
+.welcome{position:relative;padding:20px;transition:opacity .4s}
+.word{font:500 clamp(4rem,18vw,9rem)/1.1 "Bodoni Moda",Georgia,serif}
+.word span{display:inline-block;animation:drop .8s cubic-bezier(.2,1.6,.4,1) both}
+.choices{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px;animation:rise .6s 1.1s both}
+.choices button{color:#fff;border-color:#fff}
+.choices .gold{background:#f2b134;border-color:#f2b134;color:#1d1b4e}
+#intro.gone .l{transform:translateX(-101%)}#intro.gone .r{transform:translateX(101%)}
+#intro.gone .welcome{opacity:0}
+@keyframes drop{from{opacity:0;transform:translateY(-70px) rotate(-12deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.checkout{display:none;max-width:1050px;margin:30px auto;padding:24px;animation:rise .55s both}
+.checkout.active{display:block}.checkout h2{font-size:2.4rem;margin:0 0 18px}
+.checkout .panel{background:#fff;border:1px solid #eadde2;border-radius:18px;padding:22px;margin:16px 0;box-shadow:0 12px 35px #3813270d}
+.checkout input,.checkout select,.checkout textarea{margin:7px 0 14px}
+.checkout label{margin:12px 0}.checkout .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.checkout .line{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:12px 0;border-bottom:1px solid #eee}
+.checkout .line button{padding:6px 10px}.checkout .step{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#f7e5ec;color:#9e174d;margin-right:8px}
+.checkout .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.checkout .notice{color:#14734b;min-height:1.4em}.stars{color:#d99b19;letter-spacing:4px}
+.checkout textarea{min-height:90px}.checkout .back{margin-bottom:18px}
+@keyframes pageIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.checkout.active .panel{animation:pageIn .55s both}
+@media(prefers-reduced-motion:reduce){.checkout.active .panel{animation:none}}
+
+
+.admin-wrap{display:none;max-width:1100px;margin:28px auto;padding:20px;animation:pageIn .45s both}
+.admin-wrap.active{display:block}.admin-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:20px 0}
+.admin-card,.admin-panel{background:var(--card);border:1px solid #e8dce2;border-radius:18px;padding:18px;box-shadow:0 10px 28px #3813270b}
+.admin-card strong{display:block;font-size:1.8rem;color:var(--pink)}
+.admin-panel{margin:16px 0;overflow-x:auto}.admin-panel h3{margin-bottom:12px}
+.admin-table{width:100%;border-collapse:collapse;min-width:680px}.admin-table th,.admin-table td{text-align:left;padding:12px;border-bottom:1px solid #e8dce2;vertical-align:top}
+.admin-table button{padding:7px 12px;margin:3px}.status{display:inline-block;border-radius:20px;padding:4px 10px;background:#f7e8ef;font-size:.82rem;font-weight:700}
+.admin-form{max-width:430px;margin:45px auto}.admin-form input,.admin-panel textarea{width:100%;margin:7px 0 14px}
+.admin-panel textarea{min-height:75px}.admin-note{font-size:.88rem;color:var(--mute);margin-top:10px}
+.support{max-width:1100px;margin:25px auto;padding:20px}.support .panel{background:var(--card);border-radius:18px;padding:22px;border:1px solid #eadde2}
+.support input,.support textarea{width:100%;margin:7px 0 14px}.support textarea{min-height:90px}
+
+</style>
+</head>
+<body>
+<div id="intro" role="dialog" aria-label="Welcome to GK Trends">
+ <div class="curtain l"></div><div class="curtain r"></div>
+ <div class="welcome">
+  <div class="word" id="word">GK Trends</div>
+  <p>Step inside our store</p>
+  <div class="choices"><button class="gold" data-go="up">Sign up</button><button data-go="in">Sign in</button><button data-go="">Browse without an account</button></div>
+ </div>
+</div>
+<header>
+ <span class="logo">GK Trends</span>
+ <div><button id="bag">Bag (0)</button> <button id="in">Sign in</button> <button id="up" class="solid">Sign up</button> <button id="adminOpen">Owner</button></div>
+</header>
+<main>
+ <h1 id="hello">Dressed for every occasion</h1>
+ <p class="sub">Festive kurtas, easy dresses and everyday shirts. Brush across the rail to browse it like you would in the shop.</p>
+ <p class="center"><a class="btn solid" href="#shop">Shop the collection</a></p>
+ <div class="rail" id="rail" aria-hidden="true"></div>
+ <section id="shop">
+  <h2>New on the rail</h2>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+ </section>
+</main>
+
+
+<section class="support" id="support">
+ <div class="panel">
+  <h2>Need help? Contact GK Trends</h2>
+  <p>Send a question about an order, delivery or product. Our store team can reply from the owner dashboard.</p>
+  <div class="row"><label>Your name<input id="supportName" placeholder="Full name"></label><label>Mobile or email<input id="supportContact" placeholder="How can we contact you?"></label></div>
+  <label>Message<textarea id="supportText" placeholder="Write your message..."></textarea></label>
+  <button class="solid" id="sendSupport">Send message</button><p class="notice" id="supportNotice"></p>
+ </div>
+</section>
+
+<section class="checkout" id="checkout">
+ <button class="back" id="backShop">← Continue shopping</button>
+ <h2 id="checkoutTitle">Your bag</h2>
+ <div id="cartPage">
+  <div class="panel"><h3><span class="step">1</span> Shopping bag</h3><div id="cartItems"></div><div class="line"><b>Subtotal</b><b id="subtotal">₹0</b></div>
+   <div class="actions"><button class="solid" id="toAddress">Proceed to delivery address →</button></div>
+  </div>
+ </div>
+ <div id="addressPage" hidden>
+  <div class="panel"><h3><span class="step">2</span> Delivery address</h3>
+   <div class="row"><label>Full name<input id="shipName" placeholder="Your name" required></label><label>Mobile number<input id="shipPhone" inputmode="numeric" placeholder="10-digit mobile number"></label></div>
+   <label>House / Flat / Street<input id="shipStreet" placeholder="Door number, street"></label>
+   <div class="row"><label>City<input id="shipCity" placeholder="City"></label><label>State<input id="shipState" placeholder="State"></label><label>PIN code<input id="shipPin" inputmode="numeric" placeholder="6-digit PIN code"></label></div>
+   <div class="actions"><button id="addressBack">← Back to bag</button><button class="solid" id="toPayment">Continue to payment →</button></div><p class="notice" id="addressMsg"></p>
+  </div>
+ </div>
+ <div id="paymentPage" hidden>
+  <div class="panel"><h3><span class="step">3</span> Coupon & payment</h3>
+   <label>Coupon code<input id="coupon" placeholder="Try GK Trends10"></label><button id="applyCoupon">Apply coupon</button><p class="notice" id="couponMsg"></p>
+   <div class="line"><span>Subtotal</span><b id="paySubtotal">₹0</b></div><div class="line"><span>Discount</span><b id="discount">₹0</b></div><div class="line"><b>Total</b><b id="total">₹0</b></div>
+   <h3>Choose payment method</h3>
+   <label><input type="radio" name="pay" value="online" checked style="width:auto"> Online payment (demo)</label>
+   <label><input type="radio" name="pay" value="cod" style="width:auto"> Cash on delivery</label>
+   <p class="notice">Online payment is a demo option; no money will be charged.</p>
+   <div class="actions"><button id="paymentBack">← Back to address</button><button class="solid" id="placeOrder">Place order</button></div>
+  </div>
+ </div>
+ <div id="reviewPage" hidden>
+  <div class="panel"><h3>Order placed! ✨</h3><p id="orderSummary">Thank you for shopping at GK Trends.</p>
+   <h3>Review your shopping experience</h3><p class="stars">★★★★★</p>
+   <label>Your review<textarea id="reviewText" placeholder="Tell us how your experience was..."></textarea></label>
+   <button class="solid" id="submitReview">Submit review</button><p class="notice" id="reviewMsg"></p>
+   <button id="finishShop">Back to GK Trends</button>
+  </div>
+ </div>
+</section>
+
+
+<section class="admin-wrap" id="admin">
+ <div class="admin-top"><div><p class="sub">GK Trends STORE MANAGEMENT</p><h2>Owner dashboard</h2></div><div><button id="adminBack">View store</button> <button id="adminLogout" class="solid">Log out</button></div></div>
+ <div class="admin-grid">
+  <div class="admin-card">Total orders<strong id="statOrders">0</strong></div>
+  <div class="admin-card">Awaiting action<strong id="statPending">0</strong></div>
+  <div class="admin-card">Delivered<strong id="statDelivered">0</strong></div>
+  <div class="admin-card">Customer messages<strong id="statMessages">0</strong></div>
+ </div>
+ <div class="admin-panel"><h3>Customer orders</h3><div id="ordersArea"></div></div>
+ <div class="admin-panel"><h3>Customer service inbox</h3><div id="messagesArea"></div></div>
+ <div class="admin-panel"><h3>Recent owner activities</h3><div id="activityArea"></div></div>
+ <p class="admin-note">Demo dashboard: data is stored in this browser only. Use a secure server and database before accepting real customer orders.</p>
+</section>
+<div class="admin-wrap" id="adminLogin">
+ <div class="admin-panel admin-form"><h2>Owner sign in</h2><p>Authorized store management access</p>
+  <label>Admin user name<input id="adminUser" autocomplete="username" placeholder="Admin username"></label>
+  <label>Password<input id="adminPass" type="password" autocomplete="current-password" placeholder="Password"></label>
+  <p class="notice" id="adminError"></p><button id="adminSubmit" class="solid full">Login to dashboard</button><button id="adminCancel" class="full">Cancel</button>
+ </div>
+</div>
+
+<footer>Demo store. Names, prices and accounts are samples.</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+ <form id="form" novalidate>
+  <h2 id="dt"></h2>
+  <label id="nl">Full name<input id="name" autocomplete="name"></label>
+  <label>Email<input id="email" type="email" autocomplete="email"></label>
+  <label>Password<input id="pw" type="password"></label>
+  <p id="msg" role="alert"></p>
+  <button class="solid full" id="go"></button>
+  <button type="button" class="full" id="swap"></button>
+  <button type="button" class="full" id="x">Close</button>
+ </form>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+const shape={
+ Kurtas:'M38 34L50 40L62 34L84 46L92 92L78 95L72 68L80 160H20L28 68L22 95L8 92L16 46Z',
+ Dresses:'M36 34Q50 48 64 34L70 74L90 160H10L30 74Z',
+ Shirts:'M36 32L50 44L64 32L86 42L96 74L78 80L74 66V124H26V66L22 80L4 74L14 42Z'};
+const art=(t,c)=>`<svg viewBox="0 0 100 165"><path d="M50 22V14q0-9 7-9t6 7M50 22L20 40H80Z" fill="none" stroke="#c99a3a" stroke-width="2.5"/><path d="${shape[t]}" fill="${c}"/><path d="M50 46V100" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="2 5"/></svg>`;
+const items=[['Rani silk kurta','Kurtas','#c2185b',2499],['Indigo block kurta','Kurtas','#3b3a9e',1799],['Marigold day dress','Dresses','#e8a11c',2199],['Peacock flare dress','Dresses','#0f7c83',2899],['Leaf linen shirt','Shirts','#4c8a4a',1499],['Coral weekend shirt','Shirts','#e0634f',1299],['Pure linen shirt','Shirts','#5b7590',300,{sizes:['S','M','L','XL'],stock:21,pick:'',img:'data:image/jpeg;base64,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'}]];
+
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const hangs=[0,2,4,3,1].map((n,i)=>{const d=document.createElement('div');d.className='hang';d.innerHTML=art(items[n][1],items[n][2]);$('rail').append(d);
+ const h={d,a:still?0:22-i*3,v:0};
+ d.onpointermove=e=>{h.v+=Math.max(-1.5,Math.min(1.5,e.movementX*.08))};
+ d.onpointerdown=()=>h.v+=4;return h});
+(function swing(){hangs.forEach(h=>{h.v+=-h.a*.012;h.v*=.985;h.a=Math.max(-30,Math.min(30,h.a+h.v));h.d.style.transform=`rotate(${still?0:h.a}deg)`});requestAnimationFrame(swing)})();
+
+let count=0;
+const cart=[];let appliedCoupon=false;let orderTotal=0;
+const money=n=>`₹${Math.round(n).toLocaleString("en-IN")}`;
+function renderCart(){ $("cartItems").innerHTML=cart.length?cart.map((it,i)=>`<div class="line"><span><b>${it.name}</b><br>${it.size?`Size: ${it.size} · `:""}${money(it.price)}</span><span><button data-minus="${i}">−</button> ${it.qty} <button data-plus="${i}">+</button> <button data-remove="${i}">Remove</button></span></div>`).join(""):'<p>Your bag is empty. Add something you love from the collection.</p>';const sub=cart.reduce((a,b)=>a+b.price*b.qty,0);$("subtotal").textContent=money(sub);$("paySubtotal").textContent=money(sub);$("discount").textContent=money(appliedCoupon?sub*.1:0);orderTotal=sub-(appliedCoupon?sub*.1:0);$("total").textContent=money(orderTotal);$("bag").textContent=`Bag (${cart.reduce((a,b)=>a+b.qty,0)})`;document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>changeQty(+b.dataset.minus,-1));document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>changeQty(+b.dataset.plus,1));document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.remove,1);renderCart()})}
+function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<1)cart.splice(i,1);renderCart()}
+function openCheckout(page="cart"){document.querySelector("main").style.display="none";$("checkout").classList.add("active");["cart","address","payment","review"].forEach(p=>$(p+"Page").hidden=p!==page);$("checkoutTitle").textContent=({cart:"Your bag",address:"Delivery address",payment:"Payment",review:"Your order"})[page];renderCart();scrollTo({top:0,behavior:"smooth"})}
+function show(cat){
+ [...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===cat));
+ $('grid').innerHTML='';
+ items.filter(i=>cat==='All'||i[1]===cat).forEach(([name,t,c,price,x],k)=>{
+  const d=document.createElement('article');d.className='item';d.style.animationDelay=k*70+'ms';
+  d.innerHTML=`${x?`<img class="photo" src="${x.img}" alt="${name}">`:art(t,c)}<p><b>${name}</b><br>₹${price.toLocaleString('en-IN')}</p>${x?`<p>Pure linen shirt, light and breathable.</p><p class="sizes">${x.sizes.map(s=>`<button data-s="${s}" aria-pressed="${s===x.pick}">${s}</button>`).join(' ')}</p><p class="left">${x.stock} in stock</p>`:''}<button class="add">Add to bag</button>`;
+  const add=d.querySelector('.add');
+  d.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{x.pick=b.dataset.s;d.querySelectorAll('[data-s]').forEach(o=>o.setAttribute('aria-pressed',o===b));add.textContent='Add to bag'});
+  add.onclick=()=>{
+   if(x){if(!x.pick){add.textContent='Choose a size first';return}
+    if(!x.stock){add.textContent='Sold out';return}
+    d.querySelector('.left').textContent=`${--x.stock} in stock`}
+   const existing=cart.find(it=>it.name===name&&it.size===(x?x.pick:''));if(existing)existing.qty++;else cart.push({name,price,qty:1,size:x?x.pick:''});count=cart.reduce((a,b)=>a+b.qty,0);$('bag').textContent=`Bag (${count})`;add.textContent=x?`Added size ${x.pick}`:'Added to bag'};
+  $('grid').append(d)})}
+['All',...Object.keys(shape)].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>show(c);$('tabs').append(b)});
+show('All');
+
+let join=false;
+function open(j){join=j;$('form').reset();$('msg').textContent='';
+ $('dt').textContent=j?'Create your account':'Welcome back';
+ $('nl').hidden=!j;$('go').textContent=j?'Sign up':'Sign in';
+ $('swap').textContent=j?'I already have an account':'Create a new account';
+ $('pw').autocomplete=j?'new-password':'current-password';
+ if(!$('dlg').open)$('dlg').showModal()}
+$('in').onclick=()=>open(false);$('up').onclick=()=>open(true);
+$('swap').onclick=()=>open(!join);$('x').onclick=()=>$('dlg').close();
+$('form').onsubmit=e=>{e.preventDefault();
+ const n=$('name').value.trim(),m=$('email').value.trim();
+ const err=join&&!n?'Enter your full name.':!/^\S+@\S+\.\S+$/.test(m)?'Enter a valid email, like name@example.com.':$('pw').value.length<8?'Use a password with at least 8 characters.':'';
+ if(err){$('msg').textContent=err;return}
+ $('hello').textContent=`Welcome, ${join?n.split(' ')[0]:m.split('@')[0]}`;
+ $('dlg').close();scrollTo({top:0,behavior:'smooth'})};
+$('bag').onclick=()=>openCheckout('cart');
+
+$("backShop").onclick=()=>{$("checkout").classList.remove("active");document.querySelector("main").style.display="";$("shop").scrollIntoView({behavior:"smooth"})};
+$("toAddress").onclick=()=>{if(!cart.length){alert("Your bag is empty. Please add an item first.");return}["cartPage","addressPage","paymentPage","reviewPage"].forEach((id,i)=>$(id).hidden=i!==1);$("checkoutTitle").textContent="Delivery address"};
+$("addressBack").onclick=()=>openCheckout("cart");
+$("toPayment").onclick=()=>{const fields=["shipName","shipPhone","shipStreet","shipCity","shipState","shipPin"];if(fields.some(id=>!$(id).value.trim())){$("addressMsg").textContent="Please complete all delivery address fields.";return}if(!/^[0-9]{10}$/.test($("shipPhone").value.trim())||!/^[0-9]{6}$/.test($("shipPin").value.trim())){$("addressMsg").textContent="Enter a valid 10-digit mobile number and 6-digit PIN code.";return}$("addressMsg").textContent="";openCheckout("payment")};
+$("paymentBack").onclick=()=>openCheckout("address");
+$("applyCoupon").onclick=()=>{const valid=$("coupon").value.trim().toUpperCase()==="GK Trends10";appliedCoupon=valid;$("couponMsg").textContent=valid?"Coupon applied: 10% off!":"Invalid coupon. Try GK Trends10.";renderCart()};
+$("placeOrder").onclick=()=>{if(!cart.length)return;const method=document.querySelector('input[name="pay"]:checked').value;const order={id:"VS"+Date.now().toString().slice(-8),date:new Date().toLocaleString(),customer:$("shipName").value,phone:$("shipPhone").value,address:`${$("shipStreet").value}, ${$("shipCity").value}, ${$("shipState").value} - ${$("shipPin").value}`,items:cart.map(x=>({...x})),subtotal:cart.reduce((a,b)=>a+b.price*b.qty,0),discount:appliedCoupon?cart.reduce((a,b)=>a+b.price*b.qty,0)*.1:0,total:orderTotal,payment:method==="cod"?"Cash on delivery":"Online payment (demo)",status:"Pending"};const orders=JSON.parse(localStorage.getItem("GK Trends_orders")||"[]");orders.unshift(order);localStorage.setItem("GK Trends_orders",JSON.stringify(orders));$("orderSummary").textContent=`Order ${order.id} placed! Total: ${money(orderTotal)}. Payment: ${order.payment}. Delivery address: ${order.address}.`;openCheckout("review");cart.length=0;appliedCoupon=false;renderCart()};
+$("submitReview").onclick=()=>{$("reviewMsg").textContent=$("reviewText").value.trim()?"Thank you! Your review has been recorded in this demo.":"Please write a short review first."};
+$("finishShop").onclick=()=>{$("checkout").classList.remove("active");document.querySelector("main").style.display="";$("shop").scrollIntoView({behavior:"smooth"})};
+
+
+const readStore=(key)=>{try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}};
+const writeStore=(key,value)=>localStorage.setItem(key,JSON.stringify(value));
+function logActivity(message){const logs=readStore("GK Trends_activity");logs.unshift({message,time:new Date().toLocaleString()});writeStore("GK Trends_activity",logs.slice(0,30))}
+function renderAdmin(){
+ const orders=readStore("GK Trends_orders"),msgs=readStore("GK Trends_messages"),logs=readStore("GK Trends_activity");
+ $("statOrders").textContent=orders.length;$("statPending").textContent=orders.filter(o=>o.status==="Pending").length;$("statDelivered").textContent=orders.filter(o=>o.status==="Delivered").length;$("statMessages").textContent=msgs.filter(m=>!m.reply).length;
+ $("ordersArea").innerHTML=orders.length?`<table class="admin-table"><thead><tr><th>Order / Customer</th><th>Items</th><th>Delivery</th><th>Payment</th><th>Total</th><th>Status / Control</th></tr></thead><tbody>${orders.map(o=>`<tr><td><b>${o.id}</b><br>${o.customer}<br>${o.phone}<br><small>${o.date}</small></td><td>${o.items.map(i=>`${i.name}${i.size?" ("+i.size+")":""} × ${i.qty}`).join("<br>")}</td><td>${o.address}</td><td>${o.payment}</td><td>${money(o.total)}</td><td><span class="status">${o.status}</span><br><button data-order="${o.id}" data-status="Delivered">Mark delivered</button><button data-order="${o.id}" data-status="Rejected">Reject</button><button data-order="${o.id}" data-status="Pending">Set pending</button></td></tr>`).join("")}</tbody></table>`:"<p>No customer orders yet. New orders will appear here.</p>";
+ $("messagesArea").innerHTML=msgs.length?msgs.map(m=>`<div class="line" style="display:block"><b>${m.name}</b> · ${m.contact}<br>${m.text}<br><small>${m.date}</small>${m.reply?`<p><b>Owner reply:</b> ${m.reply}</p>`:`<label>Reply to customer<textarea id="reply-${m.id}" placeholder="Type your response..."></textarea></label><button data-reply="${m.id}">Send reply</button>`}</div>`).join(""):"<p>No customer service messages yet.</p>";
+ $("activityArea").innerHTML=logs.length?logs.slice(0,12).map(l=>`<p>• ${l.time} — ${l.message}</p>`).join(""):"<p>No activities recorded yet.</p>";
+ document.querySelectorAll("[data-order]").forEach(b=>b.onclick=()=>{const list=readStore("GK Trends_orders"),o=list.find(x=>x.id===b.dataset.order);if(o){o.status=b.dataset.status;writeStore("GK Trends_orders",list);logActivity(`Order ${o.id} status changed to ${o.status}`);renderAdmin()}});
+ document.querySelectorAll("[data-reply]").forEach(b=>b.onclick=()=>{const reply=$("reply-"+b.dataset.reply).value.trim();if(!reply)return;const list=readStore("GK Trends_messages"),m=list.find(x=>x.id===b.dataset.reply);if(m){m.reply=reply;m.replyDate=new Date().toLocaleString();writeStore("GK Trends_messages",list);logActivity(`Replied to customer message ${m.id}`);renderAdmin()}});
+}
+function showAdminLogin(){document.querySelector("main").style.display="none";$("support").style.display="none";$("checkout").classList.remove("active");$("admin").classList.remove("active");$("adminLogin").classList.add("active");$("adminError").textContent="";scrollTo(0,0)}
+$("adminOpen").onclick=showAdminLogin;
+$("adminCancel").onclick=()=>{$("adminLogin").classList.remove("active");document.querySelector("main").style.display="";$("support").style.display="";};
+$("adminSubmit").onclick=()=>{if($("adminUser").value.trim()==="9553702309"&&$("adminPass").value==="gopi5063@"){$("adminLogin").classList.remove("active");$("admin").classList.add("active");logActivity("Owner signed in");renderAdmin();scrollTo(0,0)}else $("adminError").textContent="Incorrect admin username or password."};
+$("adminLogout").onclick=()=>{$("admin").classList.remove("active");$("adminLogin").classList.remove("active");document.querySelector("main").style.display="";$("support").style.display="";$("adminPass").value="";scrollTo(0,0)};
+$("adminBack").onclick=()=>{$("admin").classList.remove("active");document.querySelector("main").style.display="";$("support").style.display="";scrollTo(0,0)};
+$("sendSupport").onclick=()=>{const name=$("supportName").value.trim(),contact=$("supportContact").value.trim(),message=$("supportText").value.trim();if(!name||!contact||!message){$("supportNotice").textContent="Please fill in your name, contact and message.";return}const msgs=readStore("GK Trends_messages");msgs.unshift({id:"MSG"+Date.now(),name,contact,text:message,date:new Date().toLocaleString(),reply:""});writeStore("GK Trends_messages",msgs);$("supportNotice").textContent="Your message was sent to GK Trends customer service.";["supportName","supportContact","supportText"].forEach(id=>$(id).value="")};
+
+$('word').innerHTML=[...'GK Trends'].map((c,i)=>`<span style="animation-delay:${i*.1}s">${c}</span>`).join('');
+const behind=document.querySelectorAll('body>header,body>main,body>footer');
+behind.forEach(e=>e.inert=true);
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+ $('intro').classList.add('gone');
+ setTimeout(()=>{$('intro').remove();behind.forEach(e=>e.inert=false);if(b.dataset.go)open(b.dataset.go==='up')},still?0:1100)});
+</script>
+</body>
+</html>
